@@ -1,10 +1,11 @@
 'use client'
 
 import { useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import {
   Activity, ArrowDown, ArrowLeft, ArrowRight, Bell, CalendarDays, Check, ChevronDown,
   ChevronLeft, ChevronRight, CircleHelp, Clock3, Command, FileText, Filter, LayoutDashboard,
-  List, Menu, MoreHorizontal, Plus, Search, Settings2, Sparkles, UserRound, Users, X,
+  List, Menu, MessageSquare, MoreHorizontal, Plus, Search, Settings2, Sparkles, UserRound, Users, X,
 } from 'lucide-react'
 
 type Booking = {
@@ -34,6 +35,7 @@ const navItems = [
   { label: 'Customers', icon: Users },
   { label: 'Knowledge base', icon: FileText },
   { label: 'Approvals', icon: Check, count: '2' },
+  { label: 'Chat inbox', icon: MessageSquare },
 ]
 const days = [
   { day: 'Mon', date: 14 }, { day: 'Tue', date: 15 }, { day: 'Wed', date: 16 },
@@ -41,6 +43,7 @@ const days = [
 ]
 
 export function BizPilotDashboard() {
+  const navigate = useNavigate()
   const [bookings, setBookings] = useState(seedBookings)
   const [activeNav, setActiveNav] = useState('Bookings')
   const [statusFilter, setStatusFilter] = useState('All bookings')
@@ -72,7 +75,7 @@ export function BizPilotDashboard() {
         <button className="workspace-switch"><span className="workspace-avatar">S</span><span className="workspace-copy"><strong>Studio Sol</strong><small>Workspace</small></span><ChevronDown size={15} /></button>
         <div className="nav-label">WORKSPACE</div>
         <nav className="primary-nav" aria-label="Main navigation">
-          {navItems.map(({ label, icon: Icon, count }) => <button key={label} className={`nav-item ${activeNav === label ? 'active' : ''}`} onClick={() => { setActiveNav(label); setMobileNav(false) }}><Icon size={18} strokeWidth={1.8} /><span>{label}</span>{count && <span className="nav-count">{count}</span>}</button>)}
+          {navItems.map(({ label, icon: Icon, count }) => <button key={label} className={`nav-item ${activeNav === label ? 'active' : ''}`} onClick={() => { if (label === 'Chat inbox') navigate('/chat'); else setActiveNav(label); setMobileNav(false) }}><Icon size={18} strokeWidth={1.8} /><span>{label}</span>{count && <span className="nav-count">{count}</span>}</button>)}
         </nav>
         <div className="nav-label nav-label-bottom">PREFERENCES</div>
         <button className="nav-item" onClick={() => setActiveNav('Settings')}><Settings2 size={18} /><span>Settings</span></button>
