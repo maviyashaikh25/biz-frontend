@@ -3,12 +3,11 @@
 # dependencies
 /node_modules
 
-# next.js
-/.next/
-/out/
+# Vite build output
+/dist/
 
 # production
-/build
+/build/
 
 # debug
 npm-debug.log*

@@ -1,51 +1,27 @@
-@import 'tailwindcss';
-@import 'tw-animate-css';
-@import 'shadcn/tailwind.css';
-
-@custom-variant dark (&:is(.dark *));
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --font-sans: 'Geist', 'Geist Fallback';
-  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
-}
-
 :root {
   color-scheme: light;
   --background: #f7f8f5;
-  --foreground: #202a25;
-  --card: #ffffff;
-  --card-foreground: #202a25;
-  --primary: #315c4a;
-  --primary-foreground: #ffffff;
-  --muted: #f1f3ef;
-  --muted-foreground: #818b84;
-  --border: #e8ebe6;
-  --input: #e8ebe6;
-  --ring: #85a997;
-  --radius: 0.75rem;
+  --bs-primary: #315c4a;
+  --bs-primary-rgb: 49, 92, 74;
+  --bs-body-bg: var(--background);
+  --bs-body-color: #202a25;
+  --bs-border-color: #e8ebe6;
 }
 
 * { box-sizing: border-box; }
 html { min-height: 100%; background: var(--background); }
-body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif; font-size: 14px; line-height: 1.5; }
+body { margin: 0; background: var(--background); color: #202a25; font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 1.5; }
 button, input, select { font: inherit; }
 button { color: inherit; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #85a997; outline-offset: 2px; }
 .app-shell { min-height: 100vh; display: flex; }
 .sidebar { width: 246px; flex: 0 0 246px; min-height: 100vh; background: #fff; border-right: 1px solid #e9ece7; padding: 26px 16px 14px; display: flex; flex-direction: column; position: relative; z-index: 5; }
 .brand-lockup { display: flex; align-items: center; gap: 10px; color: #213c32; font-size: 20px; font-weight: 750; letter-spacing: -1.1px; text-decoration: none; padding: 0 8px; }
-.brand-mark { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: #315c4a; color: #fff; }
+.brand-mark { width: 36px; height: 36px; flex: 0 0 36px; overflow: hidden; border-radius: 10px; display: grid; place-items: center; background: #183c31; }
+.brand-mark img { width: 100%; height: 100%; object-fit: cover; }
+.brand-copy { display: flex; flex-direction: column; gap: 2px; line-height: 1; }
+.brand-wordmark { color: inherit; font-size: 20px; font-weight: 750; letter-spacing: -1.1px; }
+.brand-tagline { color: #8b978f; font-size: 12px; font-weight: 500; line-height: 1.2; letter-spacing: 0; }
 .brand-period { color: #d78263; }
 .workspace-switch { display: flex; width: 100%; align-items: center; gap: 10px; margin-top: 34px; padding: 10px; border: 1px solid #e9ece7; background: #fff; border-radius: 10px; text-align: left; cursor: pointer; }
 .workspace-avatar { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 9px; background: #eaf0e9; color: #315c4a; font-family: Georgia, serif; font-size: 20px; }
