@@ -36,6 +36,16 @@ export default function ApprovalsPage() {
   const role = viewerRole(data)
   const canDecide = role === 'owner' || role === 'manager'
   const approvals = useMemo(() => collection(data, 'approvals').filter((item) => ['pending', 'paused', 'awaiting_approval'].includes(String(item.status || item.state || 'pending').toLowerCase())), [data])
+  const sampleApproval = useMemo(() => ({
+    id: 'sample-approval-preview',
+    action_type: 'refund_request',
+    summary: 'Refund $186.00 to Maya Chen for a duplicate salon booking',
+    requester_name: 'Olivia Bennett',
+    requested_at: new Date(now - 18 * 60 * 1000).toISOString(),
+    expires_at: new Date(now + 22 * 60 * 60 * 1000).toISOString(),
+    payload_hash: 'sha256:8d4c2a91b7e0f3c6…e91a',
+  }), [now])
+  const visibleApprovals = approvals.length ? approvals : (!isLoading ? [sampleApproval] : [])
 
   useEffect(() => {
     const timer = window.setInterval(() => setNow(Date.now()), 30000)
@@ -78,18 +88,19 @@ export default function ApprovalsPage() {
       <div className="approvals-toolbar"><div><span className="admin-eyebrow">NEEDS YOUR ATTENTION</span><h2>Pending actions</h2><p>Check the request details and payload hash before deciding.</p></div><button className="secondary-button" type="button" onClick={() => mutate()}><span className="refresh-glyph">↻</span>Refresh</button></div>
       {error && <div className="admin-notice error" role="alert"><AlertCircle size={16} /><span>{error.message || 'Could not load pending approvals.'}</span><button type="button" onClick={() => mutate()}>Retry</button></div>}
       {isLoading && <div className="approval-state"><span className="loading-dot" />Loading approvals…</div>}
-      {!isLoading && !error && approvals.length === 0 && <div className="approval-empty"><span><Check size={20} /></span><strong>You’re all caught up.</strong><p>There are no pending high-impact actions to review.</p></div>}
-      <div className="approval-list">{approvals.map((approval) => {
+      {!isLoading && approvals.length === 0 && <div className="admin-notice warning" role="status"><AlertCircle size={15} /><span><strong>Example preview</strong> — this realistic salon refund request is sample data; decisions are disabled and nothing will be submitted.</span></div>}
+      <div className="approval-list">{visibleApprovals.map((approval) => {
+        const isSample = approval.id === 'sample-approval-preview'
         const id = approval.id ?? approval.approval_id
         const expires = expiryValue(approval)
         const expired = expires && new Date(expires).getTime() <= now
         const hash = approval.payload_hash || approval.payloadHash || approval.hash || 'Hash unavailable'
         return <article className="approval-card" key={id}>
-          <div className="approval-card-top"><span className="approval-type"><span className="approval-type-dot" />{String(approval.action_type || approval.action || approval.type || 'High-impact action').replaceAll('_', ' ')}</span><span className={`expiry-pill ${expired ? 'is-expired' : ''}`}><Clock3 size={13} />{countdown(expires, now)}</span></div>
+          <div className="approval-card-top"><span className="approval-type"><span className="approval-type-dot" />{isSample ? 'Example · ' : ''}{String(approval.action_type || approval.action || approval.type || 'High-impact action').replaceAll('_', ' ')}</span><span className={`expiry-pill ${expired ? 'is-expired' : ''}`}><Clock3 size={13} />{countdown(expires, now)}</span></div>
           <h3>{approval.summary || approval.action_summary || approval.description || approval.title || 'Action requires approval'}</h3>
           <p className="approval-requester">Requested by <strong>{approval.requester?.name || approval.requester_name || approval.requested_by_name || approval.requested_by || 'Team member'}</strong>{approval.requested_at && <span> · {new Date(approval.requested_at).toLocaleString()}</span>}</p>
           <div className="payload-hash"><Fingerprint size={15} /><span><small>PAYLOAD HASH</small><code title={hash}>{hash}</code></span><button type="button" aria-label="Copy payload hash" onClick={() => navigator.clipboard?.writeText(String(hash))}>Copy</button></div>
-          <div className="approval-card-actions"><span className="paused-label"><span />Action paused</span><div><button className="decision-button reject" type="button" disabled={!canDecide || Boolean(expired)} onClick={() => openDecision(approval, 'reject')}><X size={15} />Reject</button><button className="decision-button approve" type="button" disabled={!canDecide || Boolean(expired)} onClick={() => openDecision(approval, 'approve')}><Check size={15} />Approve</button></div></div>
+          <div className="approval-card-actions"><span className="paused-label"><span />Action paused</span><div><button className="decision-button reject" type="button" disabled={isSample || !canDecide || Boolean(expired)} onClick={() => openDecision(approval, 'reject')}><X size={15} />Reject</button><button className="decision-button approve" type="button" disabled={isSample || !canDecide || Boolean(expired)} onClick={() => openDecision(approval, 'approve')}><Check size={15} />Approve</button></div></div>
         </article>
       })}</div>
     </section>
